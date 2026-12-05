@@ -24,3 +24,17 @@
 - 전화번호 `010-0000-0000`, 이메일 `contact@example.com`
 - 실적 수치(경력·현장 수 등), 시공 사례 이미지(현재 일러스트 자리표시)
 - 문의폼은 현재 화면 표시만 됩니다. 실제 접수를 받으려면 Formspree 등 폼 서비스나 이메일 연동이 필요합니다.
+
+## 링크 미리보기(카톡 등) · 아이콘
+- 설정은 **`site.config.json` 한 곳**에서 합니다: `siteUrl`(도메인), `siteName`(회사명), `tagline`(한 줄 설명), 페이지별 제목·설명
+- 고친 뒤 실행 → 모든 페이지 `<head>`의 SEO 블록이 갱신됩니다
+  ```bash
+  node scripts/apply-seo.mjs
+  ```
+- 회사명·한 줄 설명을 바꿨다면 썸네일·아이콘도 다시 만들고 `ogImageVersion`을 1 올리세요 (Playwright 필요)
+  ```bash
+  node scripts/make-images.mjs
+  ```
+- 파일: `og-image.png`(1200x630), `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, 로고 `assets/brand/logo.svg`·`logo-white.svg`·`logo-mark.svg`
+- 카톡은 미리보기를 캐시합니다. 바꾼 뒤에도 예전 모습이면 카카오 개발자 사이트의 공유 디버거에서 해당 URL 캐시를 초기화하세요
+- 카톡 미리보기 아래에 보이는 `….vercel.app` 주소는 링크 주소 자체라서, 없애려면 회사 도메인을 Vercel에 연결해야 합니다
