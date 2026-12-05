@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="칸막이 일러스트">
+<defs>
+<linearGradient id="wshower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2f6"/><stop offset="1" stop-color="#d3e1ea"/></linearGradient>
+<linearGradient id="fshower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6d3da"/><stop offset="1" stop-color="#a2b2bb"/></linearGradient>
+<radialGradient id="lshower" cx="0.5" cy="0" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="mshower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#b8bec6"/><stop offset="1" stop-color="#8d949d"/></linearGradient>
+<linearGradient id="ishower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e35"/><stop offset="1" stop-color="#454b54"/></linearGradient>
+<linearGradient id="dshower" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaeef2"/><stop offset="1" stop-color="#dadee2"/></linearGradient>
+<filter id="sshower" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6.7"/></filter>
+</defs>
+<rect width="800" height="448.0" fill="url(#wshower)"/>
+<line x1="0" y1="50.4" x2="800" y2="50.4" stroke="#000" stroke-opacity=".035"/>
+<line x1="0" y1="100.8" x2="800" y2="100.8" stroke="#000" stroke-opacity=".035"/>
+<line x1="0" y1="151.2" x2="800" y2="151.2" stroke="#000" stroke-opacity=".035"/>
+<line x1="0" y1="201.6" x2="800" y2="201.6" stroke="#000" stroke-opacity=".035"/>
+<line x1="0" y1="252.0" x2="800" y2="252.0" stroke="#000" stroke-opacity=".035"/>
+<line x1="0" y1="302.4" x2="800" y2="302.4" stroke="#000" stroke-opacity=".035"/>
+<line x1="0" y1="352.8" x2="800" y2="352.8" stroke="#000" stroke-opacity=".035"/>
+<line x1="0" y1="403.2" x2="800" y2="403.2" stroke="#000" stroke-opacity=".035"/>
+<line x1="80.6" y1="0" x2="80.6" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="161.3" y1="0" x2="161.3" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="241.9" y1="0" x2="241.9" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="322.6" y1="0" x2="322.6" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="403.2" y1="0" x2="403.2" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="483.8" y1="0" x2="483.8" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="564.5" y1="0" x2="564.5" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="645.1" y1="0" x2="645.1" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<line x1="725.8" y1="0" x2="725.8" y2="448.0" stroke="#000" stroke-opacity=".03"/>
+<rect y="448.0" width="800" height="112.0" fill="url(#fshower)"/>
+<line x1="-216.0" y1="448.0" x2="-832.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="-172.0" y1="448.0" x2="-744.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="-128.0" y1="448.0" x2="-656.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="-84.0" y1="448.0" x2="-568.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="-40.0" y1="448.0" x2="-480.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="4.0" y1="448.0" x2="-392.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="48.0" y1="448.0" x2="-304.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="92.0" y1="448.0" x2="-216.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="136.0" y1="448.0" x2="-128.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="180.0" y1="448.0" x2="-40.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="224.0" y1="448.0" x2="48.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="268.0" y1="448.0" x2="136.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="312.0" y1="448.0" x2="224.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="356.0" y1="448.0" x2="312.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="400.0" y1="448.0" x2="400.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="444.0" y1="448.0" x2="488.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="488.0" y1="448.0" x2="576.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="532.0" y1="448.0" x2="664.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="576.0" y1="448.0" x2="752.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="620.0" y1="448.0" x2="840.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="664.0" y1="448.0" x2="928.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="708.0" y1="448.0" x2="1016.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="752.0" y1="448.0" x2="1104.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="796.0" y1="448.0" x2="1192.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="840.0" y1="448.0" x2="1280.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="884.0" y1="448.0" x2="1368.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="928.0" y1="448.0" x2="1456.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="972.0" y1="448.0" x2="1544.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="1016.0" y1="448.0" x2="1632.0" y2="560" stroke="#fff" stroke-opacity=".28"/>
+<line x1="0" y1="462.0" x2="800" y2="462.0" stroke="#fff" stroke-opacity=".25"/>
+<line x1="0" y1="482.3" x2="800" y2="482.3" stroke="#fff" stroke-opacity=".25"/>
+<line x1="0" y1="511.7" x2="800" y2="511.7" stroke="#fff" stroke-opacity=".25"/>
+<line x1="0" y1="554.4" x2="800" y2="554.4" stroke="#fff" stroke-opacity=".25"/>
+<line x1="0" y1="616.3" x2="800" y2="616.3" stroke="#fff" stroke-opacity=".25"/>
+<rect x="56.0" y="442.4" width="688.0" height="19.6" fill="#000" opacity=".22" filter="url(#sshower)"/>
+<rect x="48.5" y="73.9" width="702.9" height="10.1" rx="2" fill="url(#mshower)"/>
+<rect x="56.0" y="84.0" width="14.9" height="327.6" fill="#bec2c5"/>
+<rect x="59.0" y="411.6" width="8.9" height="36.4" fill="url(#mshower)"/>
+<rect x="280.4" y="84.0" width="14.9" height="327.6" fill="#bec2c5"/>
+<rect x="283.3" y="411.6" width="8.9" height="36.4" fill="url(#mshower)"/>
+<rect x="504.7" y="84.0" width="14.9" height="327.6" fill="#bec2c5"/>
+<rect x="507.7" y="411.6" width="8.9" height="36.4" fill="url(#mshower)"/>
+<rect x="729.1" y="84.0" width="14.9" height="327.6" fill="#bec2c5"/>
+<rect x="732.1" y="411.6" width="8.9" height="36.4" fill="url(#mshower)"/>
+<rect x="70.9" y="84.0" width="209.5" height="327.6" fill="url(#dshower)"/>
+<rect x="70.9" y="84.0" width="209.5" height="327.6" fill="none" stroke="#b9bdc0" stroke-width="1.5"/>
+<rect x="261.3" y="238.0" width="7.3" height="22.9" rx="3.7" fill="url(#mshower)"/>
+<circle cx="265.0" cy="228.1" r="4.0" fill="#3fb37f"/>
+<rect x="72.9" y="123.3" width="5.1" height="16.4" fill="url(#mshower)"/>
+<rect x="72.9" y="359.2" width="5.1" height="16.4" fill="url(#mshower)"/>
+<rect x="295.3" y="84.0" width="209.5" height="364.0" fill="url(#ishower)"/>
+<rect x="408.5" y="123.3" width="4" height="114.7" fill="#c9ced5"/>
+<ellipse cx="410.5" cy="123.3" rx="25.1" ry="8.2" fill="#e6e9ed"/>
+<line x1="391.6" y1="133.1" x2="387.4" y2="247.8" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>
+<line x1="397.9" y1="133.1" x2="393.7" y2="247.8" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>
+<line x1="404.2" y1="133.1" x2="400.0" y2="247.8" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>
+<line x1="410.5" y1="133.1" x2="406.3" y2="247.8" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>
+<line x1="416.8" y1="133.1" x2="412.6" y2="247.8" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>
+<line x1="423.0" y1="133.1" x2="418.9" y2="247.8" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>
+<line x1="429.3" y1="133.1" x2="425.1" y2="247.8" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>
+<polygon points="295.3,84.0 383.2,64.4 383.2,436.8 295.3,411.6" fill="url(#dshower)" stroke="#b9bdc0" stroke-width="1.5"/>
+<polygon points="383.2,64.4 388.2,65.5 388.2,435.7 383.2,436.8" fill="#a2a5a8"/>
+<rect x="519.6" y="84.0" width="209.5" height="327.6" fill="url(#dshower)"/>
+<rect x="519.6" y="84.0" width="209.5" height="327.6" fill="none" stroke="#b9bdc0" stroke-width="1.5"/>
+<rect x="710.0" y="238.0" width="7.3" height="22.9" rx="3.7" fill="url(#mshower)"/>
+<circle cx="713.7" cy="228.1" r="4.0" fill="#3fb37f"/>
+<rect x="521.6" y="123.3" width="5.1" height="16.4" fill="url(#mshower)"/>
+<rect x="521.6" y="359.2" width="5.1" height="16.4" fill="url(#mshower)"/>
+<rect width="800" height="560" fill="url(#lshower)"/>
+</svg>

@@ -46,6 +46,7 @@ body.rv-on .fab { bottom: 88px; }
 .rv-dot:hover .rv-dot__tip, .rv-dot:focus-visible .rv-dot__tip, .rv-dot.is-open .rv-dot__tip { opacity: 1; visibility: visible; transform: none; }
 .rv-dot:focus { outline: none; }
 .rv-dot.is-done { display: none; }
+.rv-dot.rv-dot--in { top: 8px; right: 8px; }
 body.rv-hide-dots .rv-dot { display: none; }
 .rv-flash { animation: rv-flash 1.6s ease; }
 @keyframes rv-flash { 0%, 60% { outline: 3px solid var(--rv-red); outline-offset: 6px; } 100% { outline: 3px solid transparent; outline-offset: 6px; } }

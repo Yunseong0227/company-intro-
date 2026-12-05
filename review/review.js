@@ -136,6 +136,20 @@
     el.appendChild(dot);
     todos.push({ key: key, text: text, el: el, dot: dot });
   });
+  // 화면 가장자리에서 잘리는 점은 요소 안쪽으로 옮김
+  function placeDots() {
+    var vw = document.documentElement.clientWidth;
+    todos.forEach(function (t) {
+      t.dot.classList.remove('rv-dot--in');
+      var r = t.dot.getBoundingClientRect();
+      if (r.width && (r.right > vw - 2 || r.top + window.scrollY < 2)) t.dot.classList.add('rv-dot--in');
+    });
+  }
+  var placeTimer;
+  window.addEventListener('resize', function () { clearTimeout(placeTimer); placeTimer = setTimeout(placeDots, 150); });
+  window.addEventListener('load', placeDots);
+  placeDots();
+
   document.addEventListener('click', function () {
     document.querySelectorAll('.rv-dot.is-open').forEach(function (d) { d.classList.remove('is-open'); });
   });
