@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-review="B안">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,13 +8,14 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="../review/review.css" />
 </head>
 <body>
 
   <header class="top" id="top">
     <div class="wrap top__inner">
-      <a href="#top" class="brand">한결칸막이<span>HANGYEOL PARTITION</span></a>
-      <a href="tel:010-0000-0000" class="top__tel"><small>견적 상담</small>010-0000-0000</a>
+      <a href="#top" class="brand" data-todo="회사 이름·로고 확정 (지금 '한결칸막이'는 임시 이름)">한결칸막이<span>HANGYEOL PARTITION</span></a>
+      <a href="tel:010-0000-0000" class="top__tel" data-todo="실제 대표 전화번호로 교체"><small>견적 상담</small>010-0000-0000</a>
     </div>
     <nav class="tabs" aria-label="섹션 바로가기">
       <div class="wrap tabs__inner">
@@ -32,12 +33,12 @@
 
   <main>
     <!-- Intro -->
-    <section class="intro">
+    <section class="intro" data-rv-name="첫 화면">
       <div class="wrap">
         <p class="intro__kicker">Yongin · Toilet Partition Contractor</p>
         <h1>용인 화장실 칸막이 시공<br />처음부터 끝까지, 한결같이.</h1>
         <p class="intro__lead">실측 · 제작 · 시공 · 사후관리까지 본사 시공팀이 직접 진행합니다.<br class="pc" />필요한 정보를 한 페이지에 순서대로 정리했습니다.</p>
-        <dl class="facts">
+        <dl class="facts" data-todo="경력·현장 수 등 실제 값 확인">
           <div><dt>시공 경력</dt><dd>15년+</dd></div>
           <div><dt>누적 현장</dt><dd>1,200곳+</dd></div>
           <div><dt>견적 회신</dt><dd>24시간 이내</dd></div>
@@ -71,7 +72,7 @@
       <div class="wrap block__grid">
         <header class="block__head"><span class="block__no">02</span><h2>시공 품목</h2></header>
         <div class="block__body">
-          <ul class="rows">
+          <ul class="rows" data-todo="실제로 시공하는 품목인지 확인 (빼거나 추가할 품목)">
             <li><h3>HPL 큐비클 칸막이</h3><p>긁힘·오염에 강한 고압 라미네이트 마감. 색상 선택 폭이 넓습니다.</p><span class="rows__tag">상가 · 오피스</span></li>
             <li><h3>컴팩트 칸막이</h3><p>통판 구조로 물에 완전히 강해 습한 공간에 적합합니다.</p><span class="rows__tag">학교 · 체육시설</span></li>
             <li><h3>스테인리스 칸막이</h3><p>녹슬지 않고 견고해 사용량이 많은 곳에 오래 씁니다.</p><span class="rows__tag">공장 · 공공시설</span></li>
@@ -112,7 +113,7 @@
       <div class="wrap block__grid">
         <header class="block__head"><span class="block__no">04</span><h2>시공 사례</h2></header>
         <div class="block__body">
-          <ul class="cases">
+          <ul class="cases" data-todo="실제 시공 사진·현장 정보로 교체">
             <li><div class="cases__img cases__img--1" aria-hidden="true"></div><div><span class="cases__meta">용인 수지 · 근린상가</span><h3>공용화장실 칸막이 신규 시공</h3><p>HPL 큐비클 8칸 · 소변기 칸막이 4개</p></div></li>
             <li><div class="cases__img cases__img--2" aria-hidden="true"></div><div><span class="cases__meta">용인 기흥 · 초등학교</span><h3>학생 화장실 리모델링</h3><p>컴팩트 칸막이 24칸 · 방학 기간 시공</p></div></li>
             <li><div class="cases__img cases__img--3" aria-hidden="true"></div><div><span class="cases__meta">용인 처인 · 물류센터</span><h3>직원 화장실 칸막이 교체</h3><p>스테인리스 12칸 · 기존 칸막이 철거 포함</p></div></li>
@@ -145,7 +146,7 @@
         <header class="block__head"><span class="block__no">06</span><h2>시공 지역</h2></header>
         <div class="block__body">
           <p class="lead">용인시 전 지역(수지구·기흥구·처인구) 방문 견적이 가능하며, 수원·성남·화성 등 경기 남부권도 출장 시공합니다.</p>
-          <div class="areas">
+          <div class="areas" data-todo="실제 출장 가능한 지역 확인">
             <div>
               <h3>수지구</h3>
               <p>풍덕천동 · 죽전동 · 동천동 · 상현동 · 성복동 · 신봉동</p>
@@ -188,9 +189,9 @@
       <div class="wrap block__grid">
         <header class="block__head"><span class="block__no">08</span><h2>견적 문의</h2></header>
         <div class="block__body">
-          <a href="tel:010-0000-0000" class="bigtel">010-0000-0000</a>
-          <p class="hours">평일 08:00 – 19:00 · 토 08:00 – 15:00 · contact@example.com</p>
-          <form class="form" id="contactForm" novalidate>
+          <a href="tel:010-0000-0000" class="bigtel" data-todo="실제 대표 전화번호로 교체">010-0000-0000</a>
+          <p class="hours" data-todo="상담시간·이메일 실제 정보로 교체">평일 08:00 – 19:00 · 토 08:00 – 15:00 · contact@example.com</p>
+          <form class="form" id="contactForm" novalidate data-todo="문의 접수 연동 필요 (지금은 실제로 전달되지 않음)">
             <div class="form__grid">
               <label><span>성함 / 업체명</span><input type="text" name="name" placeholder="홍길동" /></label>
               <label><span>연락처</span><input type="tel" name="phone" placeholder="010-0000-0000" /></label>
@@ -214,10 +215,10 @@
     </section>
   </main>
 
-  <footer class="foot">
+  <footer class="foot" data-rv-name="하단 사업자 정보">
     <div class="wrap foot__inner">
       <strong>한결칸막이</strong>
-      <p>대표 홍길동 · 사업자등록번호 000-00-00000 · 경기도 용인시 OO구 OO로 000 · 010-0000-0000</p>
+      <p data-todo="상호·대표자·사업자등록번호·주소 실제 정보로 교체">대표 홍길동 · 사업자등록번호 000-00-00000 · 경기도 용인시 OO구 OO로 000 · 010-0000-0000</p>
       <p>© 2026 한결칸막이</p>
     </div>
   </footer>
@@ -225,5 +226,6 @@
   <a href="../index.html" class="demo-back">← 시안 선택으로</a>
 
   <script src="js/main.js"></script>
+  <script src="../review/review.js"></script>
 </body>
 </html>

@@ -1,0 +1,192 @@
+/* =========================================================
+   시안 검토 모드 (메모 · 빨간 점)
+   시안 확정 후 실제 사이트에서는 이 파일과 review.js를 빼면 됩니다.
+   ========================================================= */
+:root {
+  --rv-red: #e5484d;
+  --rv-red-soft: #fdecec;
+  --rv-ink: #16181d;
+  --rv-sub: #6b7280;
+  --rv-line: #e6e8ec;
+  --rv-done: #18a058;
+}
+
+/* 기존 시안 버튼과 겹치지 않게 정리 */
+body.rv-on .demo-back { display: none; }
+body.rv-on { padding-bottom: 76px; overflow-x: clip; }
+html:has(body.rv-on) { overflow-x: clip; }
+body.rv-on .fab { bottom: 88px; }
+
+/* ---------- 빨간 점 (반영·확인할 곳) ---------- */
+.rv-todo-host { position: relative; }
+.rv-dot {
+  position: absolute; top: -7px; right: -7px; z-index: 30;
+  width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.rv-dot::before {
+  content: ""; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--rv-red); border: 2px solid #fff;
+  box-shadow: 0 0 0 0 rgba(229, 72, 77, .55);
+  animation: rv-pulse 1.8s infinite;
+}
+@keyframes rv-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, .55); }
+  70% { box-shadow: 0 0 0 9px rgba(229, 72, 77, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); }
+}
+.rv-dot__tip {
+  position: absolute; top: 26px; right: 0; width: max-content; max-width: 240px;
+  background: var(--rv-ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.5;
+  text-align: left; letter-spacing: 0; white-space: normal; word-break: keep-all;
+  padding: 8px 12px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s;
+  pointer-events: none;
+}
+.rv-dot:hover .rv-dot__tip, .rv-dot:focus-visible .rv-dot__tip, .rv-dot.is-open .rv-dot__tip { opacity: 1; visibility: visible; transform: none; }
+.rv-dot:focus { outline: none; }
+.rv-dot.is-done { display: none; }
+body.rv-hide-dots .rv-dot { display: none; }
+.rv-flash { animation: rv-flash 1.6s ease; }
+@keyframes rv-flash { 0%, 60% { outline: 3px solid var(--rv-red); outline-offset: 6px; } 100% { outline: 3px solid transparent; outline-offset: 6px; } }
+
+/* ---------- 영역별 메모 버튼 ---------- */
+.rv-sec { position: relative; }
+.rv-add {
+  position: absolute; top: 14px; right: 14px; z-index: 31;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px; border-radius: 999px;
+  font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--rv-ink); background: #fff; border: 1.5px dashed #b9bec8;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  transition: border-color .15s, color .15s, background .15s;
+}
+.rv-add:hover { border-color: var(--rv-ink); }
+.rv-add.has-memo { color: #fff; background: var(--rv-red); border: 1.5px solid var(--rv-red); }
+.rv-add.has-memo:hover { background: #cf3b40; }
+body.rv-hide-memo-btn .rv-add:not(.has-memo) { display: none; }
+
+/* ---------- 하단 검토 툴바 ---------- */
+.rv-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 90;
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px; border-radius: 16px;
+  background: rgba(22, 24, 29, .94); color: #fff;
+  box-shadow: 0 12px 32px rgba(0,0,0,.25);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  max-width: calc(100vw - 20px);
+}
+.rv-bar__tag { font-size: 12px; font-weight: 800; padding: 0 10px 0 8px; color: #ffd166; white-space: nowrap; }
+.rv-bar button, .rv-bar a {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent; color: #fff;
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
+}
+.rv-bar button:hover, .rv-bar a:hover { background: rgba(255,255,255,.1); }
+.rv-bar .rv-bar__send { background: var(--rv-red); }
+.rv-bar .rv-bar__send:hover { background: #cf3b40; }
+.rv-bar__dotico { width: 10px; height: 10px; border-radius: 50%; background: var(--rv-red); box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.rv-bar button[aria-pressed="false"] .rv-bar__dotico { background: transparent; box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+.rv-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--rv-ink); font-size: 12px; display: inline-grid; place-items: center; }
+
+/* ---------- 모달 (메모 작성 / 목록 / 안내) ---------- */
+.rv-overlay {
+  position: fixed; inset: 0; z-index: 100; background: rgba(10, 12, 16, .45);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  animation: rv-fade .15s ease;
+}
+@keyframes rv-fade { from { opacity: 0; } }
+.rv-modal {
+  width: 100%; max-width: 460px; max-height: calc(100vh - 40px); overflow: auto;
+  background: #fff; color: var(--rv-ink); border-radius: 20px; padding: 24px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.25); line-height: 1.55; word-break: keep-all;
+}
+.rv-modal--wide { max-width: 560px; }
+.rv-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.rv-modal__head h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+.rv-modal__head p { margin: 4px 0 0; font-size: 13.5px; color: var(--rv-sub); }
+.rv-x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 10px; background: #f2f3f5; font-size: 20px; line-height: 1; cursor: pointer; color: var(--rv-ink); }
+.rv-x:hover { background: #e6e8ec; }
+
+.rv-types { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; border: 0; }
+.rv-types legend { font-size: 13px; font-weight: 700; color: var(--rv-sub); margin-bottom: 8px; padding: 0; }
+.rv-types label { cursor: pointer; }
+.rv-types input { position: absolute; opacity: 0; pointer-events: none; }
+.rv-types span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--rv-line); font-size: 14px; font-weight: 700; color: var(--rv-sub); transition: all .15s; }
+.rv-types input:checked + span { border-color: var(--rv-ink); background: var(--rv-ink); color: #fff; }
+.rv-types input:focus-visible + span { outline: 2px solid var(--rv-red); outline-offset: 2px; }
+.rv-textarea {
+  width: 100%; min-height: 110px; resize: vertical; box-sizing: border-box;
+  font: inherit; font-size: 16px; color: var(--rv-ink);
+  padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--rv-line); background: #fafbfc;
+}
+.rv-textarea:focus { outline: none; border-color: var(--rv-ink); background: #fff; }
+.rv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 48px; padding: 0 20px; border-radius: 12px; border: 0; cursor: pointer;
+  font: inherit; font-size: 15.5px; font-weight: 700; text-decoration: none;
+  background: var(--rv-ink); color: #fff;
+}
+.rv-btn:hover { background: #000; }
+.rv-btn--red { background: var(--rv-red); }
+.rv-btn--red:hover { background: #cf3b40; }
+.rv-btn--ghost { background: #f2f3f5; color: var(--rv-ink); }
+.rv-btn--ghost:hover { background: #e6e8ec; }
+.rv-btn--block { width: 100%; }
+.rv-actions { display: grid; gap: 8px; margin-top: 14px; }
+
+.rv-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.rv-item { border: 1px solid var(--rv-line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+.rv-item.is-done { background: #f7f8f9; }
+.rv-item.is-done .rv-item__text { color: #9aa0aa; text-decoration: line-through; }
+.rv-item__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rv-tag { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: var(--rv-red-soft); color: var(--rv-red); }
+.rv-tag--add { background: #e7f0ff; color: #1f5eff; }
+.rv-tag--edit { background: #fff4db; color: #b26a00; }
+.rv-tag--etc { background: #f0f1f3; color: var(--rv-sub); }
+.rv-item__sec { font-size: 13px; font-weight: 700; color: var(--rv-ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
+.rv-item__time { margin-left: auto; font-size: 12px; color: #9aa0aa; }
+.rv-item__text { font-size: 15px; white-space: pre-wrap; }
+.rv-item__ops { display: flex; gap: 14px; align-items: center; }
+.rv-item__ops label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--rv-sub); cursor: pointer; }
+.rv-item__ops input { width: 16px; height: 16px; accent-color: var(--rv-done); }
+.rv-link { font: inherit; font-size: 13px; color: var(--rv-sub); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rv-link:hover { color: var(--rv-red); }
+
+.rv-group-title { font-size: 14px; font-weight: 800; margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+.rv-group-title:first-of-type { margin-top: 0; }
+.rv-group-title .rv-mini-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rv-red); }
+.rv-empty { font-size: 14px; color: var(--rv-sub); background: #f7f8f9; border-radius: 12px; padding: 16px; text-align: center; margin: 0 0 18px; }
+.rv-todo { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rv-line); font-size: 14.5px; }
+.rv-todo:last-child { border-bottom: 0; }
+.rv-todo input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--rv-done); flex: none; }
+.rv-todo.is-done span { color: #9aa0aa; text-decoration: line-through; }
+.rv-todo button { margin-left: auto; flex: none; }
+
+.rv-steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; counter-reset: rv; }
+.rv-steps li { counter-increment: rv; display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 15px; }
+.rv-steps li::before { content: counter(rv); width: 26px; height: 26px; border-radius: 50%; background: var(--rv-ink); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+.rv-steps b { color: var(--rv-red); }
+.rv-inline-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--rv-red); vertical-align: 1px; margin: 0 2px; }
+
+.rv-toast {
+  position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 110;
+  background: var(--rv-ink); color: #fff; font-size: 14px; font-weight: 600;
+  padding: 12px 18px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  max-width: calc(100vw - 32px); text-align: center; animation: rv-fade .2s ease;
+}
+
+@media (max-width: 640px) {
+  .rv-overlay { align-items: flex-end; padding: 0; }
+  .rv-modal, .rv-modal--wide { max-width: none; border-radius: 20px 20px 0 0; max-height: 88vh; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); }
+  .rv-bar { bottom: 10px; gap: 2px; padding: 5px; }
+  .rv-bar__tag { display: none; }
+  .rv-bar button, .rv-bar a { padding: 0 10px; font-size: 13.5px; }
+  .rv-add { top: 10px; right: 10px; height: 32px; padding: 0 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-dot::before { animation: none; }
+}
