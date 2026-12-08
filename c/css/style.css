@@ -154,7 +154,7 @@ ul, ol { list-style: none; }
 .area { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
 .area .head { margin-bottom: 0; }
 .area__list { border-top: 2px solid var(--ink); }
-.area__list > div { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.area__list > div { display: grid; grid-template-columns: 136px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .area__list dt { font-weight: 800; }
 .area__list dd { color: var(--sub); line-height: 1.9; }
 

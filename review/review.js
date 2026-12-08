@@ -11,7 +11,7 @@
   'use strict';
 
   var PAGE = document.documentElement.getAttribute('data-review') || '시안';
-  var SITE = '큐비클';
+  var SITE = '아트판넬(주)';
   var KEY = 'hg-review:' + PAGE;
   var INTRO_KEY = 'hg-review:intro-seen';
   var ALL = '__all';
